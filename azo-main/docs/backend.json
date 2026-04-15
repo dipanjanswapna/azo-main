@@ -1,0 +1,95 @@
+
+{
+  "entities": {
+    "Product": {
+      "title": "Product",
+      "description": "A tech product available in the marketplace",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "price": { "type": "number" },
+        "category": { "type": "string" },
+        "image": { "type": "string" },
+        "features": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      },
+      "required": ["id", "name", "price", "category"]
+    },
+    "Branch": {
+      "title": "Branch",
+      "description": "Physical store location for offline pickup",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "address": { "type": "string" },
+        "city": { "type": "string" },
+        "phone": { "type": "string" },
+        "coordinates": {
+          "type": "object",
+          "properties": {
+            "lat": { "type": "number" },
+            "lng": { "type": "number" }
+          }
+        }
+      },
+      "required": ["id", "name", "address", "city"]
+    },
+    "CartItem": {
+      "title": "Cart Item",
+      "description": "An item in a user's shopping cart",
+      "type": "object",
+      "properties": {
+        "productId": { "type": "string" },
+        "name": { "type": "string" },
+        "price": { "type": "number" },
+        "quantity": { "type": "number" },
+        "image": { "type": "string" }
+      },
+      "required": ["productId", "quantity"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "A completed purchase order with delivery/pickup preference",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "items": {
+          "type": "array",
+          "items": { "$ref": "#/backend/entities/CartItem" }
+        },
+        "total": { "type": "number" },
+        "status": { "type": "string", "enum": ["pending", "processing", "shipped", "delivered", "ready_for_pickup", "picked_up"] },
+        "deliveryMethod": { "type": "string", "enum": ["home_delivery", "branch_pickup"] },
+        "branchId": { "type": "string", "description": "Optional branch ID if pickup is selected" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "items", "total", "status", "deliveryMethod"]
+    }
+  },
+  "auth": {
+    "providers": ["google.com", "password"]
+  },
+  "firestore": {
+    "/products/{productId}": {
+      "schema": "Product",
+      "description": "Collection of available products"
+    },
+    "/branches/{branchId}": {
+      "schema": "Branch",
+      "description": "Physical branch locations"
+    },
+    "/users/{userId}/cart": {
+      "schema": "CartItem",
+      "description": "User's shopping cart items"
+    },
+    "/orders/{orderId}": {
+      "schema": "Order",
+      "description": "System-wide order records"
+    }
+  }
+}

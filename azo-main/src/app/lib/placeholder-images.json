@@ -1,0 +1,65 @@
+
+{
+  "placeholderImages": [
+    {
+      "id": "banner-1",
+      "description": "Flash Sale Campaign",
+      "imageUrl": "https://picsum.photos/seed/banner1/1200/450",
+      "imageHint": "tech sale banner"
+    },
+    {
+      "id": "banner-2",
+      "description": "New Arrival Campaign",
+      "imageUrl": "https://picsum.photos/seed/banner2/1200/450",
+      "imageHint": "gadget banner"
+    },
+    {
+      "id": "banner-3",
+      "description": "Premium Quality Banner",
+      "imageUrl": "https://picsum.photos/seed/banner3/1200/450",
+      "imageHint": "lifestyle tech"
+    },
+    {
+      "id": "flash-campaign",
+      "description": "Flash Sale Campaign Thin",
+      "imageUrl": "https://picsum.photos/seed/flash-campaign/1200/300",
+      "imageHint": "electronic campaign banner"
+    },
+    {
+      "id": "product-1",
+      "description": "Wireless Headphones",
+      "imageUrl": "https://picsum.photos/seed/headphone/600/600",
+      "imageHint": "headphones"
+    },
+    {
+      "id": "product-2",
+      "description": "Smart Watch",
+      "imageUrl": "https://picsum.photos/seed/watch/600/600",
+      "imageHint": "smartwatch"
+    },
+    {
+      "id": "product-3",
+      "description": "Bluetooth Speaker",
+      "imageUrl": "https://picsum.photos/seed/speaker/600/600",
+      "imageHint": "speaker"
+    },
+    {
+      "id": "product-4",
+      "description": "Gaming Mouse",
+      "imageUrl": "https://picsum.photos/seed/mouse/600/600",
+      "imageHint": "mouse"
+    },
+    {
+      "id": "product-5",
+      "description": "Mechanical Keyboard",
+      "imageUrl": "https://picsum.photos/seed/keyboard/600/600",
+      "imageHint": "keyboard"
+    },
+    {
+      "id": "product-6",
+      "description": "4K Monitor",
+      "imageUrl": "https://picsum.photos/seed/monitor/600/600",
+      "imageHint": "monitor"
+    }
+  ]
+}

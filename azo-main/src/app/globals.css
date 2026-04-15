@@ -1,0 +1,67 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 343 70% 10%;
+    --card: 0 0% 100%;
+    --card-foreground: 343 70% 10%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 343 70% 10%;
+    --primary: 343 74% 47%; /* Pink #D12053 */
+    --primary-foreground: 0 0% 100%;
+    --secondary: 0 0% 96%;
+    --secondary-foreground: 343 74% 20%;
+    --muted: 0 0% 94%;
+    --muted-foreground: 0 0% 40%;
+    --accent: 343 74% 47%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 0 0% 90%;
+    --input: 0 0% 90%;
+    --ring: 343 74% 47%;
+    --radius: 0.75rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    font-size: clamp(14px, 0.35vw + 13px, 16px);
+  }
+  body {
+    @apply bg-background text-foreground font-body overflow-x-hidden selection:bg-primary/20;
+  }
+}
+
+.balanced-container {
+  @apply container mx-auto px-4 sm:px-6 lg:px-10 xl:px-12 max-w-7xl;
+}
+
+@layer utilities {
+  .font-headline {
+    font-family: "Segoe UI Historic", "Segoe UI", system-ui, sans-serif;
+    letter-spacing: -0.01em;
+  }
+  .shadow-soft {
+    box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.05);
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  /* Keep card corners consistent across mobile/tablet/desktop/PWA views */
+  .rounded-2xl,
+  .rounded-3xl {
+    border-radius: 0.75rem;
+  }
+}
