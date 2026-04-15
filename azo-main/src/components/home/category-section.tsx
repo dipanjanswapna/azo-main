@@ -6,6 +6,7 @@ import { ChevronRight, Camera } from 'lucide-react';
 import { ScrollArea, ScrollBar } from '@/components/ui/scroll-area';
 import { useEffect, useState } from 'react';
 import { apiClient } from '@/lib/api-client';
+import { useI18n } from '@/lib/i18n';
 
 // ─── Interfaces ───────────────────────────────────────────────────────────────
 // Schema representing the high-level mother categories from the database
@@ -21,6 +22,7 @@ interface MotherCategory {
 // Dynamically fetches and displays highly visual mother category cards 
 // with CMS/admin editing affordances natively embedded in the UI.
 export function CategorySection() {
+  const { t } = useI18n();
   const [categories, setCategories] = useState<MotherCategory[]>([]);
   const [loading, setLoading] = useState(true);
 
@@ -40,13 +42,13 @@ export function CategorySection() {
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-3">
           <div className="w-1.5 h-8 bg-primary rounded-full" />
-          <h2 className="text-2xl font-black font-headline uppercase tracking-tighter">Mother Categories</h2>
+          <h2 className="text-2xl font-black font-headline uppercase tracking-tighter">{t('home.categories_title')}</h2>
         </div>
         <Link 
           href="/shop" 
           className="text-primary font-black text-[10px] uppercase tracking-widest flex items-center gap-1 hover:underline"
         >
-          View Full Catalog <ChevronRight size={14} strokeWidth={3} />
+          {t('home.catalog_link')} <ChevronRight size={14} strokeWidth={3} />
         </Link>
       </div>
 
@@ -78,14 +80,11 @@ export function CategorySection() {
 
               {/* Content */}
               <div className="absolute bottom-6 left-6 right-6 text-white space-y-2">
-                <div className="bg-primary/20 backdrop-blur-md px-3 py-1 rounded-full border border-primary/30 w-fit">
-                  <p className="text-[8px] font-black uppercase tracking-widest text-primary-foreground">Protocol Active</p>
-                </div>
-                <h3 className="font-black text-xl md:text-2xl font-headline tracking-tighter leading-tight uppercase">
+                <h3 className="font-black text-xl md:text-2xl font-headline tracking-tighter leading-tight uppercase shadow-sm">
                   {cat.name}
                 </h3>
-                <div className="flex items-center gap-1 text-[9px] font-black opacity-70 group-hover:opacity-100 transition-opacity uppercase tracking-[0.2em]">
-                  Initialize Node <ChevronRight size={12} strokeWidth={4} />
+                <div className="flex items-center gap-1 text-[9px] font-black opacity-70 group-hover:opacity-100 transition-opacity uppercase tracking-[0.2em] shadow-sm">
+                  {t('home.explore')} <ChevronRight size={12} strokeWidth={4} />
                 </div>
               </div>
             </Link>

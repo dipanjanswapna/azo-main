@@ -5,12 +5,14 @@ import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { ScrollArea, ScrollBar } from '@/components/ui/scroll-area';
 import { fetchMotherCategories, type LiveMotherCategory } from '@/lib/live-store';
+import { useI18n } from '@/lib/i18n';
 
 interface CategoriesToBagProps {
   categorySlug: string;
 }
 
 export function CategoriesToBag({ categorySlug }: CategoriesToBagProps) {
+  const { t } = useI18n();
   const [tree, setTree] = useState<LiveMotherCategory[]>([]);
 
   useEffect(() => {
@@ -39,7 +41,7 @@ export function CategoriesToBag({ categorySlug }: CategoriesToBagProps) {
     <section className="space-y-6">
       <div className="flex items-center gap-3">
         <div className="w-1.5 h-6 bg-primary rounded-full" />
-        <h2 className="text-xl font-black font-headline uppercase tracking-tighter">Initialize Category</h2>
+        <h2 className="text-xl font-black font-headline uppercase tracking-tighter">{t('shop.initialize')}</h2>
       </div>
 
       <ScrollArea className="w-full whitespace-nowrap">
@@ -62,7 +64,7 @@ export function CategoriesToBag({ categorySlug }: CategoriesToBagProps) {
                 <p className="text-[11px] font-black uppercase tracking-tight group-hover:text-primary transition-colors">
                   {item.name}
                 </p>
-                <p className="text-[8px] font-bold text-muted-foreground uppercase tracking-widest opacity-60">Explore Node</p>
+                <p className="text-[8px] font-bold text-muted-foreground uppercase tracking-widest opacity-60">{t('shop.explore_node')}</p>
               </div>
             </Link>
           ))}
