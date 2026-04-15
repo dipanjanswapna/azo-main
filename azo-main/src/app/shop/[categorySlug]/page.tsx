@@ -10,9 +10,11 @@ import { CategoryFlashSale } from '@/components/shop/category-flash-sale';
 import { ChevronRight, LayoutGrid } from 'lucide-react';
 import Link from 'next/link';
 import { fetchMotherCategories, type LiveMotherCategory } from '@/lib/live-store';
+import { useI18n } from '@/lib/i18n';
 
 function CategoryLandingContent() {
   const { categorySlug } = useParams();
+  const { t } = useI18n();
   const [categories, setCategories] = useState<LiveMotherCategory[]>([]);
 
   useEffect(() => {
@@ -29,9 +31,9 @@ function CategoryLandingContent() {
   if (!categoryData) {
     return (
       <div className="balanced-container py-20 text-center space-y-6">
-        <h1 className="text-4xl font-black uppercase tracking-tighter text-primary">Category Not Found</h1>
+        <h1 className="text-4xl font-black uppercase tracking-tighter text-primary">{t('common.not_found')}</h1>
         <Link href="/shop">
-          <button className="bg-primary text-white px-8 py-3 rounded-xl font-black uppercase tracking-widest text-xs">Return to Shop All</button>
+          <button className="bg-primary text-white px-8 py-3 rounded-xl font-black uppercase tracking-widest text-xs">{t('nav.shop')}</button>
         </Link>
       </div>
     );
@@ -41,11 +43,11 @@ function CategoryLandingContent() {
     <div className="balanced-container py-4 md:py-8">
       {/* Breadcrumbs */}
       <nav className="flex items-center gap-2 mb-6 md:mb-10 text-[10px] md:text-xs font-black uppercase tracking-widest overflow-x-auto no-scrollbar whitespace-nowrap">
-        <Link href="/" className="text-muted-foreground hover:text-primary transition-colors">Home</Link>
+        <Link href="/" className="text-muted-foreground hover:text-primary transition-colors">{t('nav.home')}</Link>
         <ChevronRight size={12} className="text-muted-foreground/40 shrink-0" />
-        <Link href="/shop" className="text-muted-foreground hover:text-primary transition-colors">Shop</Link>
+        <Link href="/shop" className="text-muted-foreground hover:text-primary transition-colors">{t('nav.shop')}</Link>
         <ChevronRight size={12} className="text-muted-foreground/40 shrink-0" />
-        <span className="text-primary">{categoryData.name} Landing Hub</span>
+        <span className="text-primary">{categoryData.name} {t('shop.landing_hub')}</span>
       </nav>
 
       {/* Header Info */}
@@ -55,7 +57,7 @@ function CategoryLandingContent() {
             <LayoutGrid size={24} />
           </div>
           <h1 className="text-3xl md:text-5xl font-black uppercase tracking-tighter text-neutral-900 leading-none">
-            {categoryData.name} <span className="text-primary">Ecosystem</span>
+            {categoryData.name} <span className="text-primary">{t('shop.ecosystem')}</span>
           </h1>
         </div>
         <p className="text-sm md:text-lg font-bold text-muted-foreground max-w-2xl leading-relaxed">
